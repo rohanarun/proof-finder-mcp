@@ -1,0 +1,3 @@
+[mcp_servers.proof-finder]
+command = "proof-finder-mcp"
+args = []

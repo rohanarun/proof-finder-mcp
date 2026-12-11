@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "proof-finder": {
+      "command": "proof-finder-mcp",
+      "args": []
+    }
+  }
+}
