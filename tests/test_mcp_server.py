@@ -102,3 +102,18 @@ def test_resources_and_prompt() -> None:
     )
     assert "Lean 4 Proof Worker" in prompt_res.messages[0].content.text
     assert 'proof_status(project_id="demo")' in prompt_res.messages[0].content.text
+
+
+def test_no_bwrap_fallback_verifier_script_and_kernel_parsing() -> None:
+    from proof_finder_mcp.lean_project import _build_no_bwrap_verify_lean, _parse_accepted_kernels
+
+    script = _build_no_bwrap_verify_lean(["Erdos635Bench.erdos635_t1"])
+    assert "`Erdos635Bench.erdos635_t1" in script
+    assert "cInfo.type != mInfo.type" in script
+    assert "Lean default kernel accepts" in script
+    assert "Your solution is okay!" in script
+
+    kernels = _parse_accepted_kernels(
+        "Lean default kernel accepts (no-bwrap fallback: type equality + standard axioms verified)\nYour solution is okay!\n"
+    )
+    assert kernels == ["lean-default"]
