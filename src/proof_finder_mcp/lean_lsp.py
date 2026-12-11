@@ -58,7 +58,8 @@ class LeanLspSession:
         self._stderr_tail: list[str] = []
 
         self._proc = self.runner.spawn_bash(
-            'export PATH="$(lean --print-prefix 2>/dev/null)/bin:$PATH"\nexec lake env lean --server',
+            'export PATH="$(lean --print-prefix 2>/dev/null)/bin:$PATH"\n'
+            'exec lake env lean --server -Dserver.reportDelayMs=0',
             cwd=self.workspace_path,
         )
         self._reader = threading.Thread(target=self._read_loop, name="lean-lsp-reader", daemon=True)
