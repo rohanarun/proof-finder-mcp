@@ -27,12 +27,12 @@ from .runner import LeanRunner, load_runner_config
 
 def _mcp_server_command() -> tuple[str, list[str]]:
     """Return the best command + args to launch proof-finder-mcp from an MCP client."""
+    sibling = Path(sys.executable).resolve().parent / "proof-finder-mcp"
+    if sibling.is_file():
+        return str(sibling), []
     exe = shutil.which("proof-finder-mcp")
     if exe:
         return exe, []
-    uv = shutil.which("uvx")
-    if uv:
-        return "uvx", ["proof-finder-mcp"]
     return sys.executable, ["-m", "proof_finder_mcp.mcp_server"]
 
 
